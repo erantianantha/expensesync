@@ -1,5 +1,4 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { ThemeProvider } from "./context/ThemeContext"; 
 import { LoaderProvider } from "./context/LoaderContext"; 
 import Loader from "./components/Loader"; 
 import { ToastContainer } from "react-toastify"; 
@@ -16,8 +15,7 @@ import Landing from "./pages/Landing";
 
 function App() {
   return (
-    <ThemeProvider>
-      <LoaderProvider>
+    <LoaderProvider>
         {/* ✅ Global Loader */}
         <Loader />  
 
@@ -49,7 +47,6 @@ function App() {
           </Routes>
         </Router>
       </LoaderProvider>
-    </ThemeProvider>
   );
 }
 
