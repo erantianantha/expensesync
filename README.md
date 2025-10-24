@@ -1,0 +1,2 @@
+# expensesync
+track the expenses
