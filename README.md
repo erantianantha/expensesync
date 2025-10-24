@@ -1,159 +1,250 @@
-# 📊 Expensync — Personal Finance Tracker
+# 💰 Expensync - Personal Finance Management App
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Status](https://img.shields.io/badge/status-active-brightgreen)
-![Built With](https://img.shields.io/badge/Built%20with-MERN%20Stack-blue)
+A modern, full-stack personal finance management application built with React and Node.js. Track expenses, manage budgets, monitor debts, and visualize your financial data with beautiful charts and animations.
 
- #### Expensync is a full-stack personal finance tracker designed to help users manage their income, expenses, and budgets in a simple yet powerful way. The platform provides a real-time overview of financial health through dashboards, interactive charts, and category-wise transaction tracking. Users can easily add, edit, and delete transactions, set budget goals, and analyze spending patterns, all from a single intuitive interface.
----
+![Expensync Logo](public/animations/logo4.png)
 
-## 🚀 Features
+## ✨ Features
 
-- 🔐 **User Authentication** — Secure login and signup with JWT  
-- 💰 **Track Income & Expenses** — Log and categorize your transactions  
-- 🎯 **Set Budget Goals** — Define monthly limits by category  
-- 📊 **Real-time Charts** — Visualize data with Pie & Doughnut graphs  
-- 🧾 **Filter by Category** — Deep dive into specific spending areas  
-- ⏰ **Reminders** — Add upcoming or recurring transactions  
-- 📱 **Responsive Design** — Mobile-first UI with Tailwind CSS
+### 📊 **Dashboard & Analytics**
+- Real-time expense tracking and categorization
+- Interactive charts and data visualization
+- Net worth calculation and overview
+- Monthly/yearly financial summaries
 
----
+### 💳 **Transaction Management**
+- Add, edit, and delete transactions
+- Categorize expenses (Food, Transport, Entertainment, etc.)
+- Search and filter transactions
+- Transaction reminders and notifications
 
-## 🛠️ Tech Stack
+### 🎯 **Budget Management**
+- Set monthly budget goals
+- Category-wise budget tracking
+- Budget progress indicators
+- Overspending alerts
 
-- **MongoDB** — NoSQL database  
-- **Express.js** — Backend framework  
-- **React.js** — Frontend library  
-- **Node.js** — Server runtime  
-- **JWT** — Authentication via tokens  
-- **Chart.js** — Financial data visualization  
-- **Tailwind CSS** — Utility-first responsive styling  
+### 💸 **Debt Management**
+- Track multiple debts and loans
+- Debt payoff strategies
+- Interest calculations
+- Debt-free timeline visualization
 
----
+### 🔐 **Authentication & Security**
+- Secure user authentication with JWT
+- Password hashing with bcrypt
+- Rate limiting for API protection
+- CORS configuration for security
 
-## 📦 Installation Guide
+## 🛠️ Technology Stack
 
-### ⚙️ Prerequisites
+### **Frontend**
+- **React 18** - Modern UI library
+- **Vite** - Fast build tool and dev server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Framer Motion** - Smooth animations
+- **Chart.js** - Data visualization
+- **React Router DOM** - Client-side routing
+- **Axios** - HTTP client
+- **React Toastify** - Notifications
+- **Lottie React** - Animated graphics
+- **Lucide React** - Beautiful icons
 
-- Node.js v16+  
-- MongoDB or MongoDB Atlas  
+### **Backend**
+- **Node.js** - JavaScript runtime
+- **Express.js** - Web framework
+- **MongoDB** - NoSQL database
+- **Mongoose** - MongoDB object modeling
+- **JWT** - JSON Web Tokens for authentication
+- **bcryptjs** - Password hashing
+- **CORS** - Cross-origin resource sharing
+- **dotenv** - Environment variable management
 
----
+## 🚀 Getting Started
 
-### 📁 Clone Repository
+### Prerequisites
+- Node.js (v14 or higher)
+- MongoDB (local or Atlas)
+- npm or yarn
 
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/erantianantha/expensesync.git
+   cd Expensync
+   ```
+
+2. **Install server dependencies**
+   ```bash
+   cd server
+   npm install
+   ```
+
+3. **Install client dependencies**
+   ```bash
+   cd ../client
+   npm install
+   ```
+
+4. **Set up environment variables**
+   
+   Create a `.env` file in the `server` directory:
+   ```env
+   MONGO_URI=mongodb://localhost:27017/expensync
+   JWT_SECRET=your_jwt_secret_key_here
+   PORT=5001
+   ```
+
+   For MongoDB Atlas, use:
+   ```env
+   MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/expensync
+   ```
+
+5. **Start MongoDB**
+   
+   **Local MongoDB:**
+   ```bash
+   # Install MongoDB locally or use Docker
+   docker run -d -p 27017:27017 --name mongodb mongo:latest
+   ```
+
+   **MongoDB Atlas:**
+   - Create a free account at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+   - Create a new cluster
+   - Get your connection string
+
+### Running the Application
+
+1. **Start the backend server**
+   ```bash
+   cd server
+   npm start
+   # Server runs on http://localhost:5001
+   ```
+
+2. **Start the frontend development server**
+   ```bash
+   cd client
+   npm run dev
+   # Frontend runs on http://localhost:5173
+   ```
+
+3. **Open your browser**
+   Navigate to `http://localhost:5173` to view the application.
+
+## 📁 Project Structure
+
+```
+Expensync/
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── components/     # Reusable UI components
+│   │   ├── pages/         # Page components
+│   │   ├── context/       # React context providers
+│   │   ├── api/           # API configuration
+│   │   └── utils/         # Utility functions
+│   ├── public/            # Static assets
+│   └── package.json
+├── server/                # Node.js backend
+│   ├── controllers/       # Route controllers
+│   ├── models/           # Database models
+│   ├── routes/           # API routes
+│   ├── middleware/       # Custom middleware
+│   └── package.json
+└── README.md
+```
+
+## 🔧 API Endpoints
+
+### Authentication
+- `POST /api/v1/auth/register` - User registration
+- `POST /api/v1/auth/login` - User login
+- `GET /api/v1/auth/profile` - Get user profile
+
+### Transactions
+- `GET /api/v1/transactions` - Get all transactions
+- `POST /api/v1/transactions` - Create transaction
+- `PUT /api/v1/transactions/:id` - Update transaction
+- `DELETE /api/v1/transactions/:id` - Delete transaction
+
+### Budgets
+- `GET /api/v1/budgets` - Get budget data
+- `POST /api/v1/budgets` - Create budget
+- `PUT /api/v1/budgets/:id` - Update budget
+
+### Debts
+- `GET /api/v1/debts` - Get debt information
+- `POST /api/v1/debts` - Add new debt
+- `PUT /api/v1/debts/:id` - Update debt
+
+## 🎨 UI Components
+
+- **Dashboard** - Main overview with charts and stats
+- **Transactions** - Transaction list and management
+- **Budget** - Budget tracking and goals
+- **Charts** - Data visualization
+- **AddTransaction** - Transaction creation form
+- **DebtOverview** - Debt management interface
+- **NetWorthCard** - Net worth display
+- **Loader** - Loading states
+- **Navbar** - Navigation component
+
+## 🔒 Security Features
+
+- JWT-based authentication
+- Password hashing with bcrypt
+- Rate limiting on API endpoints
+- CORS configuration
+- Input validation and sanitization
+
+## 📱 Responsive Design
+
+The application is fully responsive and works seamlessly on:
+- Desktop computers
+- Tablets
+- Mobile phones
+
+## 🚀 Deployment
+
+### Frontend (Vercel/Netlify)
 ```bash
-git clone https://github.com/your-username/expensync.git
-cd expensync
+cd client
+npm run build
+# Deploy the build folder
 ```
 
----
-
-### 🔧 Backend Setup
-
+### Backend (Heroku/Railway)
 ```bash
-cd backend
-npm install
+cd server
+# Add Procfile for Heroku
+echo "web: node index.js" > Procfile
 ```
 
-Create a `.env` file in `backend/` and add:
+## 🤝 Contributing
 
-```env
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-PORT=5000
-```
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-Start the backend server:
+## 📄 License
 
-```bash
-npm start
-```
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
----
+## 🙏 Acknowledgments
 
-### 💻 Frontend Setup
+- React team for the amazing framework
+- MongoDB for the database solution
+- Chart.js for beautiful data visualization
+- Tailwind CSS for the utility-first CSS framework
+- All open-source contributors
 
-```bash
-cd ../frontend
-npm install
-npm start
-```
+## 📞 Support
 
-Open in browser: [http://localhost:3000](http://localhost:3000)
+If you have any questions or need help, please open an issue in the repository.
 
 ---
 
-## 📊 Live Demo
-
-Check out the live version:  
-👉 [https://expensync.com](https://expensyncj17.vercel.app/)
-
----
-
-## 📸 Screenshots
-
-### 🖥️ Dashboard Preview
-
-![Expensync Full Demo](./public/demo.png)
-
-### 🌞 Light Mode | 🌙 Dark Mode
-
-| Light Mode                            | Dark Mode                             |
-| ------------------------------------ | ------------------------------------- |
-| ![Light](./public/light.png)         | ![Dark](./public/dark.png)           |
-
-
----
-
-## 📚 Usage Instructions
-
-- **Sign Up / Log In** to access your dashboard  
-- **Add Transactions** with categories and amounts  
-- **Set Monthly Goals** and track your progress  
-- **Visualize with Charts** and analyze your trends  
-- **Get Reminders** for important recurring expenses
-
----
-
-## 📈 Analytics Overview
-
-- 📌 **Category Charts** — See where your money goes  
-- 🔄 **Income vs Expenses** — Understand your balance  
-- ✅ **Budget Progress** — Stay on track with limits
-
----
-
-## 🔐 Security Highlights
-
-- 🔒 **JWT Authentication** for protected routes  
-- 🔑 **Hashed Passwords** with bcrypt  
-- 🚫 **Unauthorized Access Prevention**
-
----
-
-## 🌟 Upcoming Features
- 
-- 🔁 Recurring Transactions  
-- 💳 Real Time Link With Banks   
-- 📉 Advanced Budget Forecasting
-
----
-
-## 👨‍💻 Author
-
-**Jitesh Bhakat**  
-GitHub: [@Jitesh8260](https://github.com/Jitesh8260)  
-LinkedIn: [Jitesh Kumar](https://www.linkedin.com/in/jitesh-kumar-2521b7249/)
-
----
-
-## 🙏 Thank You
-
-Thank you for checking out **Expensync**!  
-Hope it helps you manage money better and plan smarter 💸
-
-If you found this useful, please ⭐ the repo and share it!
-
-> _"Budgeting isn't about limiting yourself — it's about making room for the things that matter most."_
-
+**Made with ❤️ for better financial management**
